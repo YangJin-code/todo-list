@@ -22,7 +22,7 @@ const TodoList = () => {
     },[todos, search])
     return (
         <div className='TodoList'>
-            <h4>📜구매해야 할목록📜</h4>
+            <h4>📜구매해야 할 것 목록📜</h4>
             <input type="text"
                 value={search}
                 onChange={(e)=>setSearch(e.target.value)}
