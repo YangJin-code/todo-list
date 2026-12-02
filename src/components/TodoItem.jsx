@@ -7,7 +7,7 @@ const toInputDate = (time) => {
   const mm = String(d.getMonth() + 1).padStart(2, '0')
   const dd = String(d.getDate()).padStart(2, '0')
 
-  return `${d.getFullYear()}-${mm}-${dd}`//공백 제거하
+  return `${d.getFullYear()}-${mm}-${dd}`
 }
 
 
