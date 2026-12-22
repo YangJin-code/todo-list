@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState,type KeyboardEvent } from 'react'
 import './TodoEditor.css'
 import { useTodoStore } from '../context/todo/TodoContext'
 const TodoEditor = () => {
 
   const {createTodo}=useTodoStore()
   const [content, setContent]=useState('')
-  const inputRef = useRef(null)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(()=>{
     inputRef.current?.focus()
@@ -19,7 +19,7 @@ const TodoEditor = () => {
 
   }
 
-  const onKeyDown=(e)=>{
+  const onKeyDown=(e:KeyboardEvent<HTMLInputElement>)=>{
     if(e.keyCode==13){
       onSubmit()
     }
@@ -35,7 +35,7 @@ const TodoEditor = () => {
         value={content}
         onKeyDown={onKeyDown}
         onChange={(e)=>setContent(e.target.value)}
-        placeholder='구매해야 할 물건...'/>
+        placeholder='구매해야 할 것...'/>
         <button onClick={onSubmit}>추가</button>
     </div>
   )
